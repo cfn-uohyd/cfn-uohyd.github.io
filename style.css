@@ -64,3 +64,20 @@ summary:hover{color:var(--accent)}
 .year th{color:var(--mute);font-weight:400}.year th,.year td{height:30px;width:14.28%}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:24px;font-size:14px}.key span{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
 .intro{border:2px dashed var(--accent)}.online{background:var(--line)}.reg{border:2px solid var(--ink);font-weight:700}.shop{background:var(--accent);color:var(--bg);font-weight:700}
+
+/* v14: full width */
+.wrap{max-width:none;margin:0;padding-inline:clamp(20px,3vw,48px)}
+.facts dl{margin:0}
+.hero{grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px)}
+.hero h1{font-size:clamp(2.4rem,5vw,5rem);line-height:1.05;margin-top:0}
+.facts dd{font-size:clamp(1.25rem,2.2vw,2rem)}
+#research .card h3{font-size:1.15rem}
+.gallery{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.lede,details p{max-width:70ch}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+/* v15: neutral hero, states, motion */
+section:has(>.hero){background:var(--surface);padding:clamp(48px,7vw,112px) 0}
+h1,h2,h3{letter-spacing:-.02em}
+.btn:active,.menu:active,.copy:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
