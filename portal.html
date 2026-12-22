@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Portal demo, CFN</title><link rel="icon" href="cfn-favicon.svg"><link rel="stylesheet" href="style.css">
+<style>.p{max-width:520px;margin:32px auto;padding:0 20px}.p label{display:block;margin:12px 0}.p input,.p select{display:block;width:100%;box-sizing:border-box;padding:9px;font:inherit}.p button{padding:9px 16px;font:inherit}</style></head><body>
+<aside class="draft">Demo only. Not an official site. Entries stay in this browser; no account is created.</aside>
+<main class="p"><p><a href="index.html">Back to CFN home</a></p><h1>Facility portal demo</h1>
+<form id="f"><label>Name<input name="name" required></label><label>Category<select name="category"><option>Internal faculty or staff</option><option>Internal student or scholar</option><option>External researcher</option><option>Industry</option></select></label><label>Institution<input name="institution" required></label><button>Submit profile</button></form>
+<section id="d" hidden><h2 id="h"></h2><p id="s" role="status"></p><button id="a">Simulate admin approval</button> <button id="r">Reset demo</button></section></main>
+<script>
+const $=i=>document.getElementById(i),K="cfn-demo";let u=null;try{u=JSON.parse(localStorage.getItem(K))}catch(e){}
+function save(){try{u?localStorage.setItem(K,JSON.stringify(u)):localStorage.removeItem(K)}catch(e){}show()}
+function show(){$("f").hidden=!!u;$("d").hidden=!u;if(!u)return;$("h").textContent=u.name;$("s").textContent=u.category+", "+u.institution+". Status: "+(u.ok?"Approved":"Submitted");$("a").hidden=!!u.ok}
+$("f").onsubmit=e=>{e.preventDefault();u=Object.fromEntries(new FormData(e.target));save()};
+$("a").onclick=()=>{u.ok=true;save()};$("r").onclick=()=>{u=null;$("f").reset();save()};show();
+</script></body></html>
