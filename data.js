@@ -17,5 +17,8 @@ window.SITE = {
   // Workshop alumni posts. Add only with the author's permission.
   // On LinkedIn: post menu (...) > Embed this post > copy only the address inside src="..."
   // {name:"Full name", batch:"Winter 2026", embed:"https://www.linkedin.com/embed/feed/update/urn:li:share:..."}
-  alumni: []
+  alumni: [],
+  // Google Calendar ID: Google Calendar > calendar settings > Integrate calendar > Calendar ID.
+  // In the same settings, turn on "Make available to public".
+  calendarId: ""
 };
