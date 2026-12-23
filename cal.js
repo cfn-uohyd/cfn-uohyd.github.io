@@ -1,7 +1,7 @@
 (()=>{
   const box=document.getElementById("gcal"),id=(window.SITE.calendarId||"").trim();
   const make=(tag,props)=>Object.assign(document.createElement(tag),props);
-  if(!id){box.append(make("p",{textContent:"The online calendar is not published yet."}));return}
+  if(!id){box.append(make("p",{textContent:"The online calendar is not published yet."}),make("a",{className:"btn",textContent:"Email us for dates",href:"mailto:sldvarma@uohyd.ac.in?subject=Workshop%20dates"}));return}
   const q=encodeURIComponent(id);
   box.append(
     make("iframe",{className:"gcal",title:"CFN events in Google Calendar",loading:"lazy",src:"https://calendar.google.com/calendar/embed?src="+q+"&ctz=Asia%2FKolkata"}),
@@ -36,6 +36,6 @@
   const key=make("ul",{className:"key"});
   for(const k in names){const li=make("li",{});li.append(make("span",{className:k}),names[k]);key.append(li)}
   const more=make("details",{className:"after"});
-  old.before(make("p",{textContent:"Tentative dates, worked out from the week plan. To be confirmed."}),key,year,more);
+  old.before(make("p",{textContent:"Dates are tentative. They follow the week plan."}),key,year,more);
   more.append(make("summary",{textContent:"Quarter by quarter"}),old);
 })();

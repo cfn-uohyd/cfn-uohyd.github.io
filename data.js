@@ -12,7 +12,7 @@ window.SITE = {
   // News and announcements, newest first. Copy a block to add one. "link" can stay "".
   news: [
     {title:"Winter Microfabrication Workshop", date:"7 to 18 Dec 2026", text:"Run by CFN and CASEST.", link:""},
-    {title:"Students build their own transistors", date:"1 to 21 Jul 2026", text:"Participants designed, fabricated and tested thin film transistors.", link:"https://herald.uohyd.ac.in/?p=43378"}
+    {title:"Students build their own transistors", date:"1 to 21 Jul 2026", text:"Students designed, made and tested thin film transistors.", link:"https://herald.uohyd.ac.in/?p=43378"}
   ],
   // Workshop alumni posts. Add only with the author's permission.
   // On LinkedIn: post menu (...) > Embed this post > copy only the address inside src="..."

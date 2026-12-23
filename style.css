@@ -98,3 +98,29 @@ footer .wrap{flex-wrap:wrap}
 @media(max-width:600px){.gallery.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 /* v18: transparent emblem */
 header .uoh img{background:none;padding:0}
+/* v20: larger logo, fits one row on phones */
+header img{height:48px;width:auto}@media(max-width:420px){header img{height:34px}}
+
+/* v21: compact layout, left-aligned text */
+section,main>section:first-child{padding:28px 0}section:has(>.hero){padding:32px 0}
+.head h2{margin-bottom:14px}.grid{gap:20px}.hero{gap:32px}
+.hero h1{font-size:clamp(2rem,3.6vw,3.2rem);margin-bottom:12px}.hero .tft{max-height:300px}
+main p,main details p,.card p{text-align:left;hyphens:manual}
+.card li{padding:4px 0}#research .card{padding:8px 0}#research .grid{columns:3 280px}
+.facts dl{padding-block:10px}.facts dd{font-size:1.25rem}
+.quick a{min-height:36px}.quick .wrap{padding-block:2px}header .wrap{padding-block:6px}
+#archive .gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}#archive figure img{aspect-ratio:16/10!important;object-fit:cover!important}
+#people .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gallery{gap:20px 16px}.gallery figcaption{padding-top:6px}.after{margin-top:12px}
+footer{padding:24px 0}footer h2{font-size:1.1rem;margin-bottom:6px}footer iframe{height:160px}
+@media(max-width:900px){#archive .gallery,#people .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#people .grid{grid-template-columns:1fr}}
+/* v21: photos fill their boxes; full photo opens on click */
+#litho figure img,#deposition figure img,#plasma-anneal figure img,#inspect figure img,#work figure img{aspect-ratio:4/3;object-fit:cover}
+/* v22: tap targets, states, image loading */
+.quick a,.copy{min-height:44px}.flinks a{display:inline-flex;align-items:center;min-height:44px}
+a:active{opacity:.7}
+figure img{background:var(--line)}
+.zoom img{transition:filter .15s,border-color .15s}
+.zoom:hover img,.zoom:focus-visible img{border-color:var(--accent);filter:brightness(1.08)}
+.zoom:hover+figcaption b{text-decoration:underline;text-underline-offset:3px}
