@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cfn-uohyd.github.io/sitemap.xml

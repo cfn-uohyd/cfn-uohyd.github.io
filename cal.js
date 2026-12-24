@@ -1,7 +1,7 @@
 (()=>{
   const box=document.getElementById("gcal"),id=(window.SITE.calendarId||"").trim();
   const make=(tag,props)=>Object.assign(document.createElement(tag),props);
-  if(!id){box.append(make("p",{textContent:"The online calendar is not published yet."}),make("a",{className:"btn",textContent:"Email us for dates",href:"mailto:sldvarma@uohyd.ac.in?subject=Workshop%20dates"}));return}
+  if(!id){box.append(make("a",{className:"btn",textContent:"Email us for dates",href:"mailto:sldvarma@uohyd.ac.in?subject=Workshop%20dates"}));return}
   const q=encodeURIComponent(id);
   box.append(
     make("iframe",{className:"gcal",title:"CFN events in Google Calendar",loading:"lazy",src:"https://calendar.google.com/calendar/embed?src="+q+"&ctz=Asia%2FKolkata"}),
@@ -12,10 +12,13 @@
 (()=>{
   const sec=document.getElementById("calendar"),old=sec&&sec.querySelector(".grid");if(!old)return;
   const make=(tag,props)=>Object.assign(document.createElement(tag),props);
-  const names={intro:"Intro session (week 4)",online:"Online course (weeks 4 to 8)",reg:"Registration closes (week 9)",shop:"Workshop (from week 12)"};
+  const names={intro:"Intro session (half a day in week 4)",online:"Online course (3 days in weeks 5 to 8)",reg:"Registration closes (week 9)",shop:"Workshop (2 weeks)"};
+  // Workshop: two working weeks, starting the first Monday on or after week 12.
+  const shops=[0,3,6,9].map(m=>{const a=new Date(2027,m,78);a.setDate(a.getDate()+(8-a.getDay())%7);return[a,new Date(2027,a.getMonth(),a.getDate()+11)]});
   const phase=d=>{
+    if(shops.some(([a,b])=>d>=a&&d<=b))return d.getDay()%6?"shop":"";
     const start=new Date(2027,d.getMonth()-d.getMonth()%3,1),w=Math.floor(Math.round((d-start)/864e5)/7)+1;
-    return w===4?"intro":w>4&&w<=8?"online":w===9?"reg":w>=12?"shop":"";
+    return w===4?"intro":w>4&&w<=8?"online":w===9?"reg":"";
   };
   const year=make("div",{className:"year"});
   for(let m=0;m<12;m++){

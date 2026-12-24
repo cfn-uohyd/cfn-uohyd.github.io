@@ -9,4 +9,4 @@ posts.replaceChildren(...window.SITE.alumni.filter(p=>p.embed.startsWith("https:
   const c=el("article","","card"),f=el("iframe","","post");
   f.src=p.embed;f.title="LinkedIn post by "+p.name;f.loading="lazy";
   c.append(el("h3",p.name),el("p",p.batch),f);return c}));
-if(!posts.children.length){const d=el("div"),a=el("a","Send us your post","btn");a.href="mailto:sldvarma@uohyd.ac.in?subject=Workshop%20alumni%20post";d.append(el("p","No alumni posts yet. Did you attend a workshop? Email us your LinkedIn post link."),a);posts.append(d)}
+if(posts.children.length)document.getElementById("alumni").hidden=false;

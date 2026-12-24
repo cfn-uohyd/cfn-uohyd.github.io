@@ -4,7 +4,7 @@
 import sys,re,pathlib
 base=sys.argv[1].rstrip("/")+"/"
 assert base.startswith("https://"),"address must start with https://"
-pages=["index.html","about.html","facilities.html","training.html"]
+pages=["index.html","about.html","facilities.html","training.html","portal.html"]
 for f in pages:
     p=pathlib.Path(f); h=p.read_text()
     u=base+("" if f=="index.html" else f)
